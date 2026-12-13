@@ -124,7 +124,7 @@ def country_ranking(start=None, end=None):
     {where_extra}
     GROUP BY c.territory
     ORDER BY event_count DESC
-    LIMIT 10
+    LIMIT 15
     """, params)
 
     rows = cur.fetchall()
