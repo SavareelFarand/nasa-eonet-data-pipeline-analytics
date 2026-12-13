@@ -149,7 +149,7 @@ def country_ranking(start=None, end=None):
     ax2.set_title("Log Scale (Balanced view)", fontsize=15)
     ax2.bar_label(bars2, labels=[str(accul) for accul in accumulations], padding=4)
 
-    fig.suptitle("Distribution of Natural Events Across Top 10 Countries",
+    fig.suptitle("Distribution of Natural Events Across Top 15 Countries",
                  fontweight="bold", fontsize=20)
     plt.tight_layout()
     plt.savefig(f"{file_output}/country_ranking.png", dpi=150)

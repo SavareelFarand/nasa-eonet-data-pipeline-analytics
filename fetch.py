@@ -42,20 +42,20 @@ def decimal_to_float(obj):
 
 
 def check_user_input():
-    """Validate user input and accept it if its a number between 1 and 10000"""
+    """Validate user input and accept it if its a number between 1 and 20000"""
 
     attempts_left = 3
     while attempts_left > 0:
-        user = input("How many events do you want to fetch? (1-10000): ").strip()
+        user = input("How many events do you want to fetch? (1-20000): ").strip()
         if not user:
             raise SystemExit
 
-        if user.isdecimal() and 1 <= int(user) <= 10000:
+        if user.isdecimal() and 1 <= int(user) <= 20000:
             return int(user)
 
         attempts_left -= 1
         if attempts_left > 0:
-            print("Invalid Input! Please enter a number between 1 and 10000.")
+            print("Invalid Input! Please enter a number between 1 and 20000.")
         else:
             print("Invalid input, Try again next time!")
             raise SystemExit
@@ -175,7 +175,7 @@ params = build_query(limit, status, start, end)
 query_string = '&'.join(f"{k}={v}" for k, v in params.items())
 url = f"https://eonet.gsfc.nasa.gov/api/v3/events?{query_string}"
 
-# Reuse connection to reduce overhead for 10,000 API requests
+# Reuses connection to reduce overhead for thousands of API requests
 session = requests.Session()
 
 # Identify the project to NASA's API to respect data server and ethical scraping compliance
@@ -236,7 +236,7 @@ cur.executescript("""
 
 success = True
 event_count = 0
-# Stream JSON with ijson to avoid loading all 10,000 events into memory at once
+# Stream JSON with ijson to avoid loading all events into memory at once
 try:
     for event in ijson.items(response.raw, "events.item"):
         event_id = event["id"]
@@ -302,12 +302,12 @@ finally:
 # Equal count suggests data may be truncated by the limit, consider to increase the limit if you need all events in this date range
 if event_count == limit:
     logger.warning(
-        f"Returned {event_count} events, equals to limit: {limit} — data may be truncated")
+        f"Returned {event_count} events, equals to limit: {limit}. Data may be truncated")
     print("Data may be truncated — consider rerunning with a higher limit for this date range\n")
 
 if success:
     logger.info(f"Fetching Success: {event_count} events processed")
     print('='*10, "Go to parse.py to parse them further", 10*'=')
 else:
-    logger.error("Fetching Failed — data stream was incomplete")
+    logger.error("Fetching Failed. Data stream was incomplete")
     print("Fetching Failed, Try again next time!")
